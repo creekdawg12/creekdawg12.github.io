@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creekdawg App Index</title>
+<meta name="description" content="Every live app on the creekdawg12 GitHub account, in one place.">
+<meta property="og:title" content="Creekdawg App Index">
+<meta property="og:description" content="Every live app on the creekdawg12 GitHub account, in one place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://creekdawg12.github.io/">
+<meta name="apple-mobile-web-app-title" content="App Index">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141A21'/%3E%3Cpath d='M10 6v20' stroke='%23F3F5F4' stroke-width='2' stroke-linecap='square'/%3E%3Cpath d='M11 7c4-1.6 6.5 2.4 12 .4v8.2c-5.5 2-8-2-12-.4z' fill='%23F0468F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    /* Layout: one plan sheet. Double neatline, apps as ruled index rows, a title block of facts at the foot. */
+    --paper: #F3F5F4;      /* plotted bond */
+    --ink: #141A21;        /* plot black, biased blue */
+    --ink-soft: #4B5661;   /* notes and labels */
+    --rule: #C3CAD0;       /* hairlines */
+    --wash: #E7EBEA;       /* row under the pointer */
+    --flag: #D4186F;       /* survey-flag pink, the one accent */
+    --font-display: "Overpass", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Overpass", "Helvetica Neue", Arial, sans-serif;
+    --font-data: "Overpass Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #10161D;
+      --ink: #E6EBEF;
+      --ink-soft: #9AA6B1;
+      --rule: #2E3A46;
+      --wash: #19222C;
+      --flag: #FF5C9F;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10161D;
+    --ink: #E6EBEF;
+    --ink-soft: #9AA6B1;
+    --rule: #2E3A46;
+    --wash: #19222C;
+    --flag: #FF5C9F;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: clamp(10px, 3vw, 36px);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.5 var(--font-body);
+  }
+  a { color: inherit; }
+
+  /* Sheet border: heavy outer line, thin inner line */
+  .frame { max-width: 62rem; margin: 0 auto; padding: 4px; border: 2px solid var(--ink); }
+  .sheet { border: 1px solid var(--ink); }
+
+  /* Head */
+  .head { padding: 18px 16px 22px; border-bottom: 2px solid var(--ink); }
+  .strip {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 30px;
+    font: 600 .75rem/1 var(--font-data);
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .mark { flex: none; width: 22px; height: 22px; }
+  .mark .staff { stroke: var(--ink); }
+  .mark .cloth { fill: var(--flag); }
+  .count { margin-left: auto; color: var(--ink); white-space: nowrap; }
+  h1 {
+    margin: 0;
+    font: 900 clamp(2.75rem, 13vw, 6.5rem)/.88 var(--font-display);
+    letter-spacing: -.015em; text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .lede { max-width: 33rem; margin: 18px 0 0; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+
+  /* Index */
+  .cols { display: none; }
+  .index { list-style: none; margin: 0; padding: 0; }
+  .row {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem;
+    column-gap: 14px; row-gap: 6px; align-items: start;
+    padding: 18px 16px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:last-child { border-bottom: 0; }
+  .row::before {            /* the flag goes in on hover or focus */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--flag);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform .16s ease-out;
+  }
+  .name { grid-column: 1; margin: 0; font: 800 1.5rem/1.15 var(--font-display); overflow-wrap: anywhere; }
+  .open { text-decoration: none; }
+  .open::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the app */
+  .open:focus-visible { outline: none; }
+  .open:focus-visible::after { outline: 3px solid var(--flag); outline-offset: -3px; }
+  .blurb { grid-column: 1; margin: 0; max-width: 34rem; color: var(--ink-soft); overflow-wrap: anywhere; text-wrap: pretty; }
+  .go {
+    grid-column: 2; grid-row: 1 / span 2;
+    display: grid; place-items: center;
+    width: 2.75rem; height: 2.75rem;
+    border: 1.5px solid var(--ink);
+    transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out;
+  }
+  .go svg { width: 20px; height: 20px; transition: transform .16s ease-out; }
+  .meta {
+    grid-column: 1 / -1;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+    margin: 6px 0 0;
+    font: 400 .75rem/1 var(--font-data);
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .code {
+    position: relative; z-index: 1;                 /* sits above the row link */
+    padding: 14px 0; margin: -14px 0;               /* tall tap target, no extra height */
+    color: var(--ink); font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .code:hover { color: var(--flag); }
+  .code:focus-visible { outline: 3px solid var(--flag); outline-offset: 2px; }
+  .row:active { background: var(--wash); }
+  .row:focus-within::before { transform: scaleY(1); }
+  @media (hover: hover) {
+    .row:hover { background: var(--wash); }
+    .row:hover::before { transform: scaleY(1); }
+    .row:hover .go { background: var(--flag); border-color: var(--flag); color: var(--paper); }
+    .row:hover .go svg { transform: translateX(3px); }
+  }
+
+  /* Title block */
+  .titleblock { border-top: 2px solid var(--ink); }
+  .titleblock dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--rule); }
+  .titleblock div { padding: 12px 16px 13px; background: var(--paper); min-width: 0; }
+  .titleblock dt {
+    margin: 0 0 8px;
+    font: 600 .6875rem/1 var(--font-data);
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .titleblock dd { margin: 0; font: 600 .9375rem/1.25 var(--font-body); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .titleblock a { text-decoration: underline; text-underline-offset: 3px; }
+  .titleblock a:hover { color: var(--flag); }
+  .titleblock a:focus-visible { outline: 3px solid var(--flag); outline-offset: 2px; }
+
+  @media (min-width: 760px) {
+    .head { padding: 24px 24px 30px; }
+    .strip { margin-bottom: 44px; }
+    .cols, .row { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 8.5rem 2.75rem; column-gap: 24px; }
+    .cols {
+      padding: 11px 24px 10px;
+      border-bottom: 1px solid var(--ink);
+      font: 600 .6875rem/1 var(--font-data);
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .row { row-gap: 0; padding: 20px 24px; }
+    .name { grid-column: 1; grid-row: 1; }
+    .blurb { grid-column: 2; grid-row: 1; padding-top: 3px; }
+    .meta { grid-column: 3; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 14px; margin: 0; padding-top: 8px; }
+    .rev-word {             /* the column head already says it; keep it for screen readers */
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .go { grid-column: 4; grid-row: 1; }
+    .titleblock dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .titleblock div { padding: 14px 24px 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row::before, .go, .go svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+  <div class="sheet">
+
+    <header class="head">
+      <p class="strip">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="staff" d="M7 3v19" fill="none" stroke-width="1.5" stroke-linecap="square"/>
+          <path class="cloth" d="M8 3.6c3.2-1.3 5.2 2 9.6.4v7c-4.4 1.6-6.4-1.7-9.6-.4z"/>
+        </svg>
+        <span>creekdawg12.github.io</span>
+        <span class="count"><span id="count">5</span> live</span>
+      </p>
+      <h1>Index of apps</h1>
+      <p class="lede">Every live app on this account, one tap away. New ones show up here on their own.</p>
+    </header>
+
+    <section aria-label="Apps">
+      <div class="cols" aria-hidden="true"><span>App</span><span>What it does</span><span>Last rev</span><span></span></div>
+
+      <!-- Saved rows. To give an app a hand-written name or blurb, add or edit a row here;
+           the script below keeps the list in step with what is live on GitHub. -->
+      <ul class="index" id="index">
+        <li class="row" data-repo="By-heart" data-rev="2026-07-05T23:30:13Z">
+          <h2 class="name"><a class="open" href="https://creekdawg12.github.io/By-heart/">By Heart</a></h2>
+          <p class="blurb">Memorize a passage a piece at a time, with spaced review, a focus mode and read-aloud audio.</p>
+          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-07-05T23:30:13Z">Jul 5, 2026</time></span><a class="code" href="https://github.com/creekdawg12/By-heart" aria-label="Code for By Heart">Code</a></p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </li>
+        <li class="row" data-repo="front-burner" data-rev="2026-11-29T22:49:05Z">
+          <h2 class="name"><a class="open" href="https://creekdawg12.github.io/front-burner/">Front Burner</a></h2>
+          <p class="blurb">A to-do list where the priority you set decides how hard a task nags you.</p>
+          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-29T22:49:05Z">Nov 29, 2026</time></span><a class="code" href="https://github.com/creekdawg12/front-burner" aria-label="Code for Front Burner">Code</a></p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </li>
+        <li class="row" data-repo="marion-map" data-rev="2026-11-29T21:33:16Z">
+          <h2 class="name"><a class="open" href="https://creekdawg12.github.io/marion-map/">Marion Map</a></h2>
+          <p class="blurb">Property lines and landowners for Marion County, Mississippi, with distance and area measuring in the field.</p>
+          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-29T21:33:16Z">Nov 29, 2026</time></span><a class="code" href="https://github.com/creekdawg12/marion-map" aria-label="Code for Marion Map">Code</a></p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </li>
+        <li class="row" data-repo="site-pad" data-rev="2026-11-19T20:29:58Z">
+          <h2 class="name"><a class="open" href="https://creekdawg12.github.io/site-pad/">Site Pad</a></h2>
+          <p class="blurb">Sketch a graded pad over LiDAR ground, set its height and side slopes, and get cut and fill volumes and CAD files.</p>
+          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-19T20:29:58Z">Nov 19, 2026</time></span><a class="code" href="https://github.com/creekdawg12/site-pad" aria-label="Code for Site Pad">Code</a></p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </li>
+        <li class="row" data-repo="stackcarve" data-rev="2026-11-28T04:35:49Z">
+          <h2 class="name"><a class="open" href="https://creekdawg12.github.io/stackcarve/">StackCarve</a></h2>
+          <p class="blurb">Slice a 3D model or a photo into numbered sheet-stock layers for a stacked wood sculpture, ready to cut.</p>
+          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-28T04:35:49Z">Nov 28, 2026</time></span><a class="code" href="https://github.com/creekdawg12/stackcarve" aria-label="Code for StackCarve">Code</a></p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="titleblock">
+      <dl>
+        <div><dt>Account</dt><dd><a href="https://github.com/creekdawg12">creekdawg12</a></dd></div>
+        <div><dt>Live apps</dt><dd id="tb-count">5</dd></div>
+        <div><dt>Latest rev</dt><dd id="tb-rev">Nov 29, 2026</dd></div>
+        <div><dt>App list</dt><dd id="tb-list">Saved copy</dd></div>
+      </dl>
+    </footer>
+
+  </div>
+</main>
+
+<template id="row">
+  <li class="row">
+    <h2 class="name"><a class="open" href="#"></a></h2>
+    <p class="blurb"></p>
+    <p class="meta"><span><span class="rev-word">Rev </span><time></time></span><a class="code" href="#">Code</a></p>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+  </li>
+</template>
+
+<script>
+(function () {
+  "use strict";
+
+  var ACCOUNT = "creekdawg12";
+  var SITE = "https://" + ACCOUNT + ".github.io";
+  var HIDE = [];                       // repo names to keep off the index, lowercase
+  var CACHE_KEY = "app-index:" + ACCOUNT;
+  var CACHE_MS = 10 * 60 * 1000;       // ask GitHub at most every 10 minutes
+
+  var list = document.getElementById("index");
+  var tpl = document.getElementById("row");
+
+  // Names and blurbs written by hand in the saved rows above, keyed by repo name.
+  var known = {};
+  rows().forEach(function (li) {
+    known[li.dataset.repo.toLowerCase()] = {
+      title: li.querySelector(".open").textContent,
+      blurb: li.querySelector(".blurb").textContent
+    };
+    setRev(li, li.dataset.rev);
+  });
+  facts();
+  refresh();
+
+  function rows() { return Array.prototype.slice.call(list.querySelectorAll(".row")); }
+
+  function day(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d)) return "";
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function setRev(li, iso) {
+    var t = li.querySelector("time");
+    var text = day(iso);
+    if (text) { t.dateTime = iso; t.textContent = text; }
+    else { t.parentNode.remove(); }
+  }
+
+  function pretty(name) {
+    return name.replace(/[-_]+/g, " ").replace(/(^|\s)[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+
+  function https(url) {
+    try { var u = new URL(url); return u.protocol === "https:" ? u.href : ""; }
+    catch (e) { return ""; }
+  }
+
+  // GitHub's repo list in, the apps to show out: public, live on Pages, not this site itself.
+  function toApps(repos) {
+    return repos.filter(function (r) {
+      var n = String(r.name || "").toLowerCase();
+      return n && r.has_pages && !r.fork && !r.archived && !r.private &&
+        n !== ACCOUNT + ".github.io" && HIDE.indexOf(n) === -1;
+    }).map(function (r) {
+      var k = known[r.name.toLowerCase()] || {};
+      return {
+        repo: r.name,
+        title: k.title || pretty(r.name),
+        blurb: k.blurb || r.description || "",
+        live: https(r.homepage) || SITE + "/" + encodeURIComponent(r.name) + "/",
+        code: "https://github.com/" + ACCOUNT + "/" + encodeURIComponent(r.name),
+        rev: r.pushed_at || ""
+      };
+    }).sort(function (a, b) {
+      return a.title.localeCompare(b.title, "en", { sensitivity: "base" });
+    });
+  }
+
+  function render(apps) {
+    var frag = document.createDocumentFragment();
+    apps.forEach(function (a) {
+      var li = tpl.content.firstElementChild.cloneNode(true);
+      li.dataset.repo = a.repo;
+      li.dataset.rev = a.rev;
+      var open = li.querySelector(".open");
+      open.textContent = a.title;
+      open.href = a.live;
+      var blurb = li.querySelector(".blurb");
+      if (a.blurb) blurb.textContent = a.blurb; else blurb.remove();
+      var code = li.querySelector(".code");
+      code.href = a.code;
+      code.setAttribute("aria-label", "Code for " + a.title);
+      setRev(li, a.rev);
+      frag.appendChild(li);
+    });
+    list.textContent = "";
+    list.appendChild(frag);
+    facts();
+  }
+
+  function facts() {
+    var all = rows();
+    var latest = all.map(function (li) { return li.dataset.rev || ""; }).sort().pop() || "";
+    document.getElementById("count").textContent = all.length;
+    document.getElementById("tb-count").textContent = all.length;
+    document.getElementById("tb-rev").textContent = day(latest) || "Not recorded";
+  }
+
+  function show(repos) {
+    var apps = toApps(repos);
+    if (!apps.length) return false;    // an empty answer never wipes the saved rows
+    render(apps);
+    document.getElementById("tb-list").textContent = "Live from GitHub";
+    return true;
+  }
+
+  function readCache() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE_KEY));
+      if (c && Array.isArray(c.repos) && Date.now() - c.at < CACHE_MS) return c.repos;
+    } catch (e) { /* no storage here: carry on without it */ }
+    return null;
+  }
+
+  function writeCache(repos) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        at: Date.now(),
+        repos: repos.map(function (r) {
+          return { name: r.name, description: r.description, homepage: r.homepage, pushed_at: r.pushed_at,
+                   has_pages: r.has_pages, fork: r.fork, archived: r.archived, private: r.private };
+        })
+      }));
+    } catch (e) { /* storage full or blocked: the list still works */ }
+  }
+
+  function refresh() {
+    var cached = readCache();
+    if (cached && show(cached)) return;
+    if (!window.fetch) return;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : 0;
+    fetch("https://api.github.com/users/" + ACCOUNT + "/repos?per_page=100&sort=pushed", {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error("GitHub answered " + res.status);
+      return res.json();
+    }).then(function (repos) {
+      if (!Array.isArray(repos)) throw new Error("Unexpected answer from GitHub");
+      if (show(repos)) writeCache(repos);
+    }).catch(function () {
+      /* Offline, rate limited or blocked: the saved rows stay up. */
+    }).then(function () { clearTimeout(timer); });
+  }
+})();
+</script>
+</body>
+</html>
