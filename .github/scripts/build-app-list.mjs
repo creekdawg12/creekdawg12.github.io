@@ -1,13 +1,15 @@
 // Writes apps.json: this account's public repos that have a live GitHub Pages site.
 // Run by .github/workflows/app-list.yml. The home page reads the file this writes,
 // so the list stays current on networks where GitHub refuses the page's own lookup.
+//
+// The file holds only what the page shows (name, description, website), so it
+// changes, and gets committed, only when an app is added, removed or relabeled.
 
 import { readFile, writeFile } from "node:fs/promises";
 
 const account = process.env.GITHUB_REPOSITORY_OWNER;
 const token = process.env.GITHUB_TOKEN;
 const out = new URL("../../apps.json", import.meta.url);
-const zone = "America/Chicago";   // dates are written as the calendar day in this time zone
 
 if (!account) {
   console.error("GITHUB_REPOSITORY_OWNER is not set.");
@@ -39,18 +41,6 @@ async function listRepos() {
   return repos;
 }
 
-// "2026-11-30T15:56:53Z" becomes "2026-11-30" as seen in the zone above.
-function day(iso) {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  const part = Object.fromEntries(
-    new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" })
-      .formatToParts(d)
-      .map((p) => [p.type, p.value]),
-  );
-  return `${part.year}-${part.month}-${part.day}`;
-}
-
 // Public, live on Pages, not a fork, not archived, and not this site itself.
 function toApps(repos) {
   const self = `${account}.github.io`.toLowerCase();
@@ -61,7 +51,6 @@ function toApps(repos) {
       name: r.name,
       description: r.description || null,
       homepage: r.homepage || null,
-      pushed_at: day(r.pushed_at),
     }))
     .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase(), "en"));
 }
