@@ -136,6 +136,7 @@
   }
   .code:hover { color: var(--flag); }
   .code:focus-visible { outline: 3px solid var(--flag); outline-offset: 2px; }
+  .tag { padding: 4px 6px 3px; border: 1px solid currentColor; }   /* a note in place of the rev date */
   .row:active { background: var(--wash); }
   .row:focus-within::before { transform: scaleY(1); }
   @media (hover: hover) {
@@ -198,17 +199,19 @@
           <path class="cloth" d="M8 3.6c3.2-1.3 5.2 2 9.6.4v7c-4.4 1.6-6.4-1.7-9.6-.4z"/>
         </svg>
         <span>creekdawg12.github.io</span>
-        <span class="count"><span id="count">5</span> live</span>
+        <span class="count"><span id="count">7</span> live</span>
       </p>
       <h1>Index of apps</h1>
-      <p class="lede">Every live app on this account, one tap away. New ones show up here on their own.</p>
+      <p class="lede">Every live app, one tap away. New ones show up here on their own.</p>
     </header>
 
     <section aria-label="Apps">
       <div class="cols" aria-hidden="true"><span>App</span><span>What it does</span><span>Last rev</span><span></span></div>
 
-      <!-- Saved rows. To give an app a hand-written name or blurb, add or edit a row here;
-           the script below keeps the list in step with what is live on GitHub. -->
+      <!-- Saved rows, A to Z. Two kinds:
+           data-repo   an app on GitHub Pages. The row gives it a hand-written name and blurb;
+                       the script below keeps the list in step with what is live on GitHub.
+           data-fixed  an app hosted somewhere else. GitHub can't see it, so it is always listed. -->
       <ul class="index" id="index">
         <li class="row" data-repo="By-heart" data-rev="2026-07-05T23:30:13Z">
           <h2 class="name"><a class="open" href="https://creekdawg12.github.io/By-heart/">By Heart</a></h2>
@@ -222,10 +225,16 @@
           <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-29T22:49:05Z">Nov 29, 2026</time></span><a class="code" href="https://github.com/creekdawg12/front-burner" aria-label="Code for Front Burner">Code</a></p>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </li>
-        <li class="row" data-repo="marion-map" data-rev="2026-11-29T21:33:16Z">
+        <li class="row" data-repo="marion-map" data-rev="2026-11-30">
           <h2 class="name"><a class="open" href="https://creekdawg12.github.io/marion-map/">Marion Map</a></h2>
           <p class="blurb">Property lines and landowners for Marion County, Mississippi, with distance and area measuring in the field.</p>
-          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-29T21:33:16Z">Nov 29, 2026</time></span><a class="code" href="https://github.com/creekdawg12/marion-map" aria-label="Code for Marion Map">Code</a></p>
+          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-30">Nov 30, 2026</time></span><a class="code" href="https://github.com/creekdawg12/marion-map" aria-label="Code for Marion Map">Code</a></p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </li>
+        <li class="row" data-fixed>
+          <h2 class="name"><a class="open" href="https://pond-planner.ctaterobertson.workers.dev/">Pond Planner</a></h2>
+          <p class="blurb">Lay out a pond on LiDAR ground, check the dam and the cut and fill, and walk it in 3D.</p>
+          <p class="meta"><span class="tag">Access code</span></p>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </li>
         <li class="row" data-repo="site-pad" data-rev="2026-11-19T20:29:58Z">
@@ -240,14 +249,20 @@
           <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-28T04:35:49Z">Nov 28, 2026</time></span><a class="code" href="https://github.com/creekdawg12/stackcarve" aria-label="Code for StackCarve">Code</a></p>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </li>
+        <li class="row" data-repo="stencil" data-rev="2026-11-29">
+          <h2 class="name"><a class="open" href="https://creekdawg12.github.io/stencil/">Stencil</a></h2>
+          <p class="blurb">Turn a photo into layered spray stencils or a 3D printed leather stamp.</p>
+          <p class="meta"><span><span class="rev-word">Rev </span><time datetime="2026-11-29">Nov 29, 2026</time></span><a class="code" href="https://github.com/creekdawg12/stencil" aria-label="Code for Stencil">Code</a></p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        </li>
       </ul>
     </section>
 
     <footer class="titleblock">
       <dl>
         <div><dt>Account</dt><dd><a href="https://github.com/creekdawg12">creekdawg12</a></dd></div>
-        <div><dt>Live apps</dt><dd id="tb-count">5</dd></div>
-        <div><dt>Latest rev</dt><dd id="tb-rev">Nov 29, 2026</dd></div>
+        <div><dt>Live apps</dt><dd id="tb-count">7</dd></div>
+        <div><dt>Latest rev</dt><dd id="tb-rev">Nov 30, 2026</dd></div>
         <div><dt>App list</dt><dd id="tb-list">Saved copy</dd></div>
       </dl>
     </footer>
@@ -277,9 +292,13 @@
   var list = document.getElementById("index");
   var tpl = document.getElementById("row");
 
-  // Names and blurbs written by hand in the saved rows above, keyed by repo name.
+  // The saved rows above. Fixed rows are kept as they are and always listed.
+  // The rest give repos their hand-written names and blurbs, keyed by repo name.
   var known = {};
+  var fixed = [];
+  var showing = "";                    // what the list holds now, to skip redraws that change nothing
   rows().forEach(function (li) {
+    if (li.hasAttribute("data-fixed") || !li.dataset.repo) { fixed.push(li); return; }
     known[li.dataset.repo.toLowerCase()] = {
       title: li.querySelector(".open").textContent,
       blurb: li.querySelector(".blurb").textContent
@@ -291,9 +310,12 @@
 
   function rows() { return Array.prototype.slice.call(list.querySelectorAll(".row")); }
 
-  function day(iso) {
-    var d = new Date(iso);
-    if (!iso || isNaN(d)) return "";
+  // Takes a full timestamp or a plain YYYY-MM-DD date (kept as that calendar day).
+  function day(when) {
+    if (!when) return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(when);
+    var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(when);
+    if (isNaN(d)) return "";
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
 
@@ -334,23 +356,29 @@
     });
   }
 
+  function build(a) {
+    var li = tpl.content.firstElementChild.cloneNode(true);
+    li.dataset.repo = a.repo;
+    li.dataset.rev = a.rev;
+    var open = li.querySelector(".open");
+    open.textContent = a.title;
+    open.href = a.live;
+    var blurb = li.querySelector(".blurb");
+    if (a.blurb) blurb.textContent = a.blurb; else blurb.remove();
+    var code = li.querySelector(".code");
+    code.href = a.code;
+    code.setAttribute("aria-label", "Code for " + a.title);
+    setRev(li, a.rev);
+    return li;
+  }
+
+  // The GitHub apps plus the fixed rows, A to Z.
   function render(apps) {
+    var items = apps.map(function (a) { return { title: a.title, node: build(a) }; })
+      .concat(fixed.map(function (li) { return { title: li.querySelector(".open").textContent, node: li }; }))
+      .sort(function (a, b) { return a.title.localeCompare(b.title, "en", { sensitivity: "base" }); });
     var frag = document.createDocumentFragment();
-    apps.forEach(function (a) {
-      var li = tpl.content.firstElementChild.cloneNode(true);
-      li.dataset.repo = a.repo;
-      li.dataset.rev = a.rev;
-      var open = li.querySelector(".open");
-      open.textContent = a.title;
-      open.href = a.live;
-      var blurb = li.querySelector(".blurb");
-      if (a.blurb) blurb.textContent = a.blurb; else blurb.remove();
-      var code = li.querySelector(".code");
-      code.href = a.code;
-      code.setAttribute("aria-label", "Code for " + a.title);
-      setRev(li, a.rev);
-      frag.appendChild(li);
-    });
+    items.forEach(function (it) { frag.appendChild(it.node); });
     list.textContent = "";
     list.appendChild(frag);
     facts();
@@ -364,11 +392,13 @@
     document.getElementById("tb-rev").textContent = day(latest) || "Not recorded";
   }
 
-  function show(repos) {
+  // source says where the list came from; it goes in the title block.
+  function show(repos, source) {
     var apps = toApps(repos);
     if (!apps.length) return false;    // an empty answer never wipes the saved rows
-    render(apps);
-    document.getElementById("tb-list").textContent = "Live from GitHub";
+    var next = JSON.stringify(apps.map(function (a) { return [a.repo, a.title, a.blurb, a.live, day(a.rev)]; }));
+    if (next !== showing) { render(apps); showing = next; }
+    document.getElementById("tb-list").textContent = source;
     return true;
   }
 
@@ -392,24 +422,42 @@
     } catch (e) { /* storage full or blocked: the list still works */ }
   }
 
+  function getJson(url, ms, headers) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms) : 0;
+    return fetch(url, { headers: headers || {}, cache: "no-cache", signal: ctl ? ctl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error(url + " answered " + res.status);
+        return res.json();
+      })
+      .then(function (data) { clearTimeout(timer); return data; },
+            function (err) { clearTimeout(timer); throw err; });
+  }
+
+  // Three sources, each better than the last, and any of them may be missing:
+  //   1. the saved rows already on the page
+  //   2. apps.json, which a workflow in this repo refreshes every hour (same site, so it always answers)
+  //   3. GitHub itself, asked directly (freshest, but phones on shared networks are often refused)
   function refresh() {
     var cached = readCache();
-    if (cached && show(cached)) return;
+    if (cached && show(cached, "Live from GitHub")) return;
     if (!window.fetch) return;
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : 0;
-    fetch("https://api.github.com/users/" + ACCOUNT + "/repos?per_page=100&sort=pushed", {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: ctl ? ctl.signal : undefined
-    }).then(function (res) {
-      if (!res.ok) throw new Error("GitHub answered " + res.status);
-      return res.json();
+    getJson("apps.json", 6000).then(function (file) {
+      var apps = file && Array.isArray(file.apps) ? file.apps : [];
+      show(apps.map(function (a) {
+        return { name: a.name, description: a.description, homepage: a.homepage, pushed_at: a.pushed_at, has_pages: true };
+      }), "Hourly check");
+    }).catch(function () {
+      /* No list file yet: the saved rows stay up. */
+    }).then(function () {
+      return getJson("https://api.github.com/users/" + ACCOUNT + "/repos?per_page=100&sort=pushed", 8000,
+        { Accept: "application/vnd.github+json" });
     }).then(function (repos) {
       if (!Array.isArray(repos)) throw new Error("Unexpected answer from GitHub");
-      if (show(repos)) writeCache(repos);
+      if (show(repos, "Live from GitHub")) writeCache(repos);
     }).catch(function () {
-      /* Offline, rate limited or blocked: the saved rows stay up. */
-    }).then(function () { clearTimeout(timer); });
+      /* Refused or offline: keep what is showing. */
+    });
   }
 })();
 </script>
