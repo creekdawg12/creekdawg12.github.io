@@ -4,38 +4,32 @@
     {
       "name": "By-heart",
       "description": null,
-      "homepage": null,
-      "pushed_at": "2026-07-05"
+      "homepage": null
     },
     {
       "name": "front-burner",
       "description": "Front Burner: a to-do app where the level decides how loud it gets",
-      "homepage": null,
-      "pushed_at": "2026-11-29"
+      "homepage": null
     },
     {
       "name": "marion-map",
       "description": "Property lines, landowners and field tools for Marion County, MS",
-      "homepage": null,
-      "pushed_at": "2026-11-30"
+      "homepage": null
     },
     {
       "name": "site-pad",
       "description": "Earthwork pad planner for Marion County, Mississippi",
-      "homepage": null,
-      "pushed_at": "2026-11-19"
+      "homepage": null
     },
     {
       "name": "stackcarve",
       "description": null,
-      "homepage": null,
-      "pushed_at": "2026-11-27"
+      "homepage": null
     },
     {
       "name": "stencil",
       "description": "Turn a photo into layered spray stencils or a 3D printed leather stamp",
-      "homepage": null,
-      "pushed_at": "2026-11-29"
+      "homepage": null
     }
   ]
 }
