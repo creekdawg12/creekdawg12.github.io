@@ -30,6 +30,11 @@
       "name": "stencil",
       "description": "Turn a photo into layered spray stencils or a 3D printed leather stamp",
       "homepage": null
+    },
+    {
+      "name": "tag-along",
+      "description": "An experience log for high school, with supervisor sign-offs and a PDF record",
+      "homepage": null
     }
   ]
 }
