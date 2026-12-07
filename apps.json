@@ -2,6 +2,11 @@
   "account": "creekdawg12",
   "apps": [
     {
+      "name": "build-plans",
+      "description": "Build plans and project ideas from the shop, with the PDFs",
+      "homepage": null
+    },
+    {
       "name": "By-heart",
       "description": null,
       "homepage": null
